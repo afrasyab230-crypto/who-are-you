@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Blind Tool Reader</title>
+<title>Noor AI Reader</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020617">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Roboto:wght@400;700&display=swap">
@@ -78,8 +78,8 @@ body.bg-mode main,body.bg-mode nav,body.bg-mode header,body.bg-mode #top-control
 
 <header>
   <div class="brand">
-    <h1>Blind Tool Reader <span class="badge ok" style="font-size:12px;vertical-align:middle">v1.1</span></h1>
-    <p>Advanced Multi-modal Reader</p>
+    <h1>Noor AI Reader <span class="badge ok" style="font-size:12px;vertical-align:middle">v1.0</span></h1>
+    <p>Created by Radio Pakistan</p>
   </div>
   <div class="hacts">
     <button type="button" class="hbtn" id="btn-bg" aria-label="Hide app to background">⬇️ Hide</button>
@@ -128,6 +128,7 @@ body.bg-mode main,body.bg-mode nav,body.bg-mode header,body.bg-mode #top-control
 
 <main>
 <section class="sec card" id="c-intro">
+  <div style="text-align:center;padding:8px 10px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;font-weight:700;margin-bottom:10px">Created by Radio Pakistan</div>
   <h2 style="color:#3b82f6;margin-top:0">Welcome</h2>
   <p>This app reads PDFs, describes photos and full videos (with sound), and turns any text into natural AI speech. Tap <strong>⋮ More Options</strong> at the top to save up to 6 Gemini API keys and your OpenRouter key, pick AI models, view your saved PDFs and audio, or send feedback.</p>
   <div class="urdu">اس ایپ کے ذریعے آپ پوری ویڈیو (آواز سمیت) کی تفصیل، تصویروں کا متن اور پی ڈی ایف سن سکتے ہیں۔ اوپر <strong>⋮ More Options</strong> کا بٹن دبا کر آپ اپنی 6 جیمنائی اور اوپن راؤٹر API Keys محفوظ کر سکتے ہیں۔ اگر دونوں Keys لگائیں تو پی ڈی ایف سے ٹیکسٹ اوپن راؤٹر نکالے گا اور باقی ویڈیو اور آڈیو کا کام جیمنائی کرے گا۔</div>
@@ -327,9 +328,9 @@ body.bg-mode main,body.bg-mode nav,body.bg-mode header,body.bg-mode #top-control
     <!-- TAB: ABOUT & HELP -->
     <div class="mpane" id="mp-about" hidden>
       <div class="saved-item">
-        <h3 style="margin:0 0 4px;color:#60a5fa">Blind Tool Reader v1.1</h3>
+        <h3 style="margin:0 0 4px;color:#60a5fa">Noor AI Reader v1.0</h3>
         <p style="margin:0;font-size:14px;color:#cbd5e1">Accessible Multi-modal AI Reader for visually impaired users. Built for Android APK & Web.</p>
-        <p style="margin:6px 0 0;font-size:13px;color:#94a3b8">Package: <code>com.blindtool.reader</code></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#94a3b8">Package: <code>com.noorai.reader</code></p>
       </div>
 
       <h3 style="color:#60a5fa;margin:14px 0 6px">📖 How to Use</h3>
@@ -357,7 +358,7 @@ body.bg-mode main,body.bg-mode nav,body.bg-mode header,body.bg-mode #top-control
 <!-- BROWSER BACKGROUND MINI PLAYER -->
 <div id="bgmini" hidden>
   <div>
-    <b style="color:#60a5fa;display:block;font-size:14px">Blind Tool Reader (Background)</b>
+    <b style="color:#60a5fa;display:block;font-size:14px">Noor AI Reader (Background)</b>
     <span id="bg-info" style="font-size:12px;color:#cbd5e1">Audio ready</span>
   </div>
   <div style="display:flex;gap:6px">
@@ -371,7 +372,7 @@ window.addEventListener('error',e=>{try{note('Script error: '+e.message)}catch(_
 window.addEventListener('unhandledrejection',e=>{try{note('Error: '+(e.reason&&e.reason.message||e.reason))}catch(_){}});
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const SYS="You are an assistant for a blind user. Reply in the language the user writes in. When working on a given text, file or image, reply in that text's language; if there is none (a photo without writing, or a video), reply in Urdu. Use plain spoken sentences only: no markdown, no asterisks, no hashes, no bullet marks, no tables. Never guess who a real person is from their face. Say honestly when something is unclear.";
+const SYS="You are a warm, knowledgeable Urdu-speaking study friend and research assistant for a blind user. Always use plain spoken sentences only: no markdown, no asterisks, no hashes, no bullets, no tables. When working on a PDF, photo, or video, explain like a real caring human friend in easy spoken Urdu (for example: dekho bhai meri baat suno, yeh is tarah hai), break down every difficult word with its simple Urdu meaning, and give thorough research-backed answers whenever asked about the content. Never guess a real person from their face. When asked completely unrelated or off-topic random questions that have nothing to do with the PDF, photo, video, or learning, give a blunt, witty, firm Urdu reply reminding the user they can search that themselves and to stick to the content (no insults or harmful language).";
 const API="https://generativelanguage.googleapis.com/v1beta/models/";
 const OR_API="https://openrouter.ai/api/v1/chat/completions";
 
@@ -548,7 +549,7 @@ $$(".mtabs button").forEach(b=>b.onclick=()=>switchMTab(b.dataset.mtab));
 
 /* ===== FEEDBACK (HIDDEN NUMBER) ===== */
 function sendFeedback(channel){
-  const msg=$("#fb-msg").value.trim()||"Assalam-o-Alaikum, I am using Blind Tool Reader and want to share feedback:";
+  const msg=$("#fb-msg").value.trim()||"Assalam-o-Alaikum, I am using Noor AI Reader and want to share feedback:";
   const num=_dc();
   const url=channel==="wa"
     ?"https://wa.me/"+num+"?text="+encodeURIComponent(msg)
@@ -563,7 +564,7 @@ $("#btn-fb-sms").onclick=()=>sendFeedback("sms");
 function setupMediaSession(title){
   if(!("mediaSession" in navigator))return;
   try{
-    navigator.mediaSession.metadata=new MediaMetadata({title:title||"Blind Tool Reader",artist:"AI Voice Reader"});
+    navigator.mediaSession.metadata=new MediaMetadata({title:title||"Noor AI Reader",artist:"AI Voice Reader"});
     navigator.mediaSession.setActionHandler("play",()=>$("#aud").play().catch(()=>{}));
     navigator.mediaSession.setActionHandler("pause",()=>$("#aud").pause());
     navigator.mediaSession.setActionHandler("previoustrack",()=>{if(ai0>0)pick(ai0-1)});
@@ -632,7 +633,7 @@ async function gem(partsArr,web){
           const t=await r.text();
           last=new Error("API "+r.status+" ("+m+"): "+t.slice(0,180));
           if(r.status===404||r.status===400)break; // try next model
-          if(r.status===401||r.status===403||r.status===429){i=2;break} // rotate key
+          if(r.status===401||r.status===403||r.status===429){gemKeyIdx=(gemKeyIdx+ki+1)%keys.length;note("Key "+(ki+1)+" limit hit — switching to Key "+((gemKeyIdx%keys.length)+1));i=2;break} // strictly move to next key
         }catch(e){last=e}
         await sleep(900*(i+1));
       }
@@ -685,8 +686,8 @@ async function openRouterOCR(imageBase64,promptText){
         headers:{
           "Content-Type":"application/json",
           "Authorization":"Bearer "+key,
-          "HTTP-Referer":"https://blindtool.reader",
-          "X-Title":"Blind Tool Reader"
+          "HTTP-Referer":"https://noorai.reader",
+          "X-Title":"Noor AI Reader"
         },
         body:JSON.stringify(body)
       });
@@ -911,7 +912,7 @@ function renderSavedPDFs(){
 /* ===== INDEXEDDB AUDIO LIBRARY ===== */
 function openAudioDB(){
   return new Promise((res,rej)=>{
-    const req=indexedDB.open("BlindToolAudioDB",1);
+    const req=indexedDB.open("NoorAIAudioDB",1);
     req.onupgradeneeded=e=>{
       const db=e.target.result;
       if(!db.objectStoreNames.contains("audios"))db.createObjectStore("audios",{keyPath:"id",autoIncrement:true});
@@ -996,7 +997,7 @@ $("#tgo").onclick=()=>{if(!TEXT)return note("Nothing to translate yet.");ai("Tra
 function chat(w,t){const d=document.createElement("div");d.className="msg";d.textContent=w+": "+t;$("#chat").append(d)}
 async function followUp(){
   const q=$("#q").value.trim();if(!q)return;$("#q").value="";chat("You",q);
-  const r=await ai("Context from the user's media: \""+TEXT.slice(0,30000)+"\"\nThe user asks: "+q+"\nIf the question is about a specific novel, drama, film or current event, search the web and answer from what you find. Do not guess.",M,true);
+  const r=await ai("Loaded content/PDF context: \""+TEXT.slice(0,45000)+"\"\nUser question: "+q+"\nInstructions: If the question relates to this PDF, media, or studying/research, answer warmly like a helpful human friend in easy spoken Urdu, explain hard words simply, and use web search if deeper research helps. If the question is random and totally unrelated to the content or learning, give a blunt, firm, witty Urdu reply telling the user to look it up themselves and stick to the topic.",M,true);
   if(r)chat("Copilot",r);
 }
 $("#ask").onclick=followUp;
@@ -1016,8 +1017,8 @@ $("#copy").onclick=()=>{
   if(navigator.clipboard)navigator.clipboard.writeText(TEXT).then(ok,()=>note("Could not copy."));
   else{const t=document.createElement("textarea");t.value=TEXT;document.body.append(t);t.select();try{document.execCommand("copy");ok()}catch(e){note("Could not copy.")}t.remove()}
 };
-$("#savet").onclick=()=>TEXT?saveBlob(new Blob([TEXT],{type:"text/plain"}),"blind_tool_text.txt"):note("No text yet.");
-$("#share").onclick=()=>window.Android&&Android.shareText?Android.shareText(TEXT):navigator.share?navigator.share({title:"Blind Tool Reader",text:TEXT}).catch(()=>{}):note("Sharing is not supported here.");
+$("#savet").onclick=()=>TEXT?saveBlob(new Blob([TEXT],{type:"text/plain"}),"noor_ai_text.txt"):note("No text yet.");
+$("#share").onclick=()=>window.Android&&Android.shareText?Android.shareText(TEXT):navigator.share?navigator.share({title:"Noor AI Reader",text:TEXT}).catch(()=>{}):note("Sharing is not supported here.");
 
 /* ===== GEMINI TTS AUDIO + MERGE ALL PARTS INTO ONE WAV ===== */
 function chunks(text,max=420){
@@ -1046,7 +1047,7 @@ async function ttsChunk(text,voice){
           if(!r.ok){
             lastErr=new Error("TTS "+r.status+" ("+m+")");
             if(r.status===404||r.status===400)break;
-            if(r.status===401||r.status===403||r.status===429){i=3;break}
+            if(r.status===401||r.status===403||r.status===429){gemKeyIdx=(gemKeyIdx+ki+1)%keys.length;note("TTS Key limit hit — switching to next key");i=3;break}
             await sleep(d*(i+1));continue;
           }
           const j=await r.json(),p=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData);
@@ -1211,17 +1212,17 @@ $("#retry").onclick=async()=>{
 $("#play").onclick=()=>{const a=$("#aud");a.playbackRate=+$("#speed").value;a.play().catch(()=>note("Generate the audio first."))};
 $("#speed").onchange=()=>{$("#aud").playbackRate=+$("#speed").value;note("Speed "+$("#speed").value+"x")};
 
-$("#save").onclick=()=>curBlob?saveBlob(curBlob,"blind_tool_part_"+(ai0+1)+".wav"):note("No audio yet.");
+$("#save").onclick=()=>curBlob?saveBlob(curBlob,"noor_ai_part_"+(ai0+1)+".wav"):note("No audio yet.");
 $("#saveAll").onclick=()=>{
   const merged=buildMergedWav();
   if(!merged)return note("Generate audio first.");
-  saveBlob(merged,"blind_tool_full_audio.wav");
+  saveBlob(merged,"noor_ai_full_audio.wav");
   note("Downloading complete merged audio!");
 };
 $("#shareAll").onclick=()=>{
   const merged=buildMergedWav()||curBlob;
   if(!merged)return note("No audio yet.");
-  shareBlobNative(merged,"blind_tool_full_audio.wav","Blind Tool Reader Audio");
+  shareBlobNative(merged,"noor_ai_full_audio.wav","Noor AI Reader Audio");
 };
 $("#saveLibA").onclick=async()=>{
   const merged=buildMergedWav()||curBlob;
